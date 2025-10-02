@@ -1,0 +1,25 @@
+log-pipeline:
+  source:
+    kafka:
+      encryption:
+        type: none
+      bootstrap_servers:
+        - "broker:9092" # Replace with your Kafka broker addresses
+      topics:
+        - name: "metrics" # Replace with your Kafka topic name
+          group_id: "data-prepper-group"
+  processor:
+    - grok:
+        match:
+          log: [ "%{TIMESTAMP_ISO8601:date_iso} %{LOGLEVEL:level} %{GREEDYDATA:message_text}" ]
+    - grok:
+        match:
+          log: [ "type=%{USERNAME:action}.*uid=%{USER:user}.*exe=\"%{PATH:cmd}.*res=%{USER:result}'UID=\"%{USER:username}" ]
+  sink:
+    - opensearch:
+        hosts: [ "https://opensearch-node2:9200" ]
+        # Change to your credentials
+        username: "admin"
+        password: "QrEN2d!A,=h-"
+        insecure: true
+        index: dataprep-index-%{yyyy.MM.dd}

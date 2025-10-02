@@ -1,0 +1,18 @@
+log-pipeline:
+  source:
+    http:
+  processor:
+#    - grok:
+#        match:
+#          log: [ "%{TIMESTAMP_ISO8601:date_iso} %{LOGLEVEL:level} %{GREEDYDATA:message_text}" ]
+    - grok:
+        match:
+          log: [ "type=%{USERNAME:action}.* uid=%{USER:user}.* exe=..%{UNIXPATH:cmd}.*res=%{USER:result}.* AUID=..%{USERNAME:username}" ]
+  sink:
+    - opensearch:
+        hosts: [ "https://opensearch-node2:9200" ]
+        # Change to your credentials
+        username: "admin"
+        password: "QrEN2d!A,=h-"
+        insecure: true
+        index: dataprep_logs
