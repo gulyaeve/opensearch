@@ -1,26 +1,7 @@
-from opensearchpy import OpenSearch
-from settings import settings
-
-
-# Create the client with SSL/TLS enabled, but hostname verification disabled.
-client = OpenSearch(
-    hosts = [
-        {
-            "host": "192.168.219.116",
-            "port": 9200
-            }
-        ],
-    http_compress = True, # enables gzip compression for request bodies
-    http_auth = (
-        settings.OPENSEARCH_USER,
-        settings.OPENSEARCH_INITIAL_ADMIN_PASSWORD
-    ),
-    use_ssl = True,
-    verify_certs = False,
-    ssl_assert_hostname = False,
-    ssl_show_warn = False,
-    # ca_certs = ca_certs_path
-)
+from pprint import pprint
+from index import add_data_bulk, create
+from opensearch_client import client
+from search import search_match, search_match_phrase, search_multi_match, search_range
 
 
 def main():
@@ -31,4 +12,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ...
+    # create()
+    # add_data_bulk()
+    # pprint(search_match("bornCountryCode", "NL"))
+    # pprint(search_match_phrase("firstname", "Jacobus"))
+    # pprint(search_multi_match(["bornCountryCode", "diedCountryCode"], "DE"))
+    pprint(search_range("id", 50, 70))
